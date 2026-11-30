@@ -44,6 +44,7 @@ function plugin_init_jamf()
 
     $PLUGIN_HOOKS['csrf_compliant']['jamf'] = true;
 
+    $PLUGIN_HOOKS['add_javascript']['jamf'][] = 'js/jamf.js';
     Plugin::registerClass('PluginJamfConfig', ['addtabon' => 'Config']);
     $PLUGIN_HOOKS['post_item_form']['jamf']           = 'plugin_jamf_showJamfInfoForItem';
     $PLUGIN_HOOKS['pre_item_update']['jamf']['Phone'] = ['PluginJamfMobileDevice', 'preUpdatePhone'];
@@ -86,6 +87,7 @@ function plugin_version_jamf()
         'author'       => "<a href=\"mailto:contact@teclib.com\">Teclib'</a> & Curtis Conard",
         'license'      => 'GPLv2',
         'homepage'     => 'https://github.com/pluginsGLPI/jamf',
+        'csp_compliant' => true,
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_JAMF_MIN_GLPI,
