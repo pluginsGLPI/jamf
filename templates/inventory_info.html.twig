@@ -41,7 +41,7 @@
    {% if section.buttons is defined %}
       <div class="inventory-info-buttons d-flex justify-content-center">
          {% for button_name, button in section.buttons %}
-            {% if button.url %}
+            {% if button.url is defined %}
                <a class="btn btn-outline-secondary {{ loop.index0 != 0 ? 'ms-3' : '' }}" href="{{ button.url }}">{{ button.caption }}</a>
             {% else %}
                <button class="btn btn-outline-secondary {{ loop.index0 != 0 ? 'ms-3' : '' }}" type="button"{% for attr_name, attr_value in button.attributes|default({}) %} {{ attr_name }}="{{ attr_value }}"{% endfor %}>{{ button.caption }}</button>

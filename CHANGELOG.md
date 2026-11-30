@@ -6,6 +6,12 @@
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Fix main tab of Jamf-linked computers and phones crashing when Twig strict variables are enabled
+- Fix SQL queries and page weight added by the plugin: no plugin state check on every request, index on mobile devices, lighter merge page
+- Fix Jamf API calls without timeout (5 s to connect, 30 s in total)
+
 ## [3.2.4] - 2026-11-05
 
 ### Fixed
