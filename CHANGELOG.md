@@ -1,6 +1,6 @@
 # Jamf Plugin for GLPI Changelog
 
-## [Unreleased]
+## [3.3.1] - 2026-12-04
 
 ### Added
 
