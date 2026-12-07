@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- PHP Warnings in logs
+
 ### Changed
 
 - Make the plugin compatible with the Content Security Policy
