@@ -243,4 +243,73 @@ class PluginJamfMobileSync extends AbstractDBTest
         $rsc = new ReflectionClass($sync_class);
         $this->assertTrue($rsc->isSubclassOf(PluginJamfSync::class));
     }
+
+    /**
+     * Run syncSecurity() on the given Jamf security data and return the pending changes.
+     */
+    private function runSyncSecurity(array $security): array
+    {
+        $phone = new Phone();
+        $phone->add(['name' => 'Security sync test', 'entities_id' => 0]);
+
+        $sync = new PluginJamfMobileTestSync($phone, ['security' => $security]);
+        $rc   = new ReflectionClass($sync);
+        $rc->getMethod('syncSecurity')->invoke($sync);
+
+        return [
+            'status'    => $rc->getProperty('status')->getValue($sync)['syncSecurity'],
+            'common'    => $rc->getProperty('commondevice_changes')->getValue($sync),
+            'jamf_item' => $rc->getProperty('jamfplugin_item_changes')->getValue($sync),
+        ];
+    }
+
+    public function testSyncSecurityIgnoresMissingKeys()
+    {
+        $result = $this->runSyncSecurity([]);
+
+        $this->assertSame(PluginJamfSync::STATUS_OK, $result['status']);
+        $this->assertSame([], $result['common']);
+        $this->assertSame([], $result['jamf_item']);
+    }
+
+    public function testSyncSecurityIgnoresNullValues()
+    {
+        $result = $this->runSyncSecurity([
+            'activation_lock_enabled' => null,
+            'lost_mode_enabled'       => null,
+            'lost_location_latitude'  => null,
+        ]);
+
+        $this->assertSame(PluginJamfSync::STATUS_OK, $result['status']);
+        $this->assertSame([], $result['common']);
+        $this->assertSame([], $result['jamf_item']);
+    }
+
+    public function testSyncSecurityWritesFalsyValues()
+    {
+        $result = $this->runSyncSecurity([
+            'activation_lock_enabled' => false,
+            'lost_mode_enabled'       => 'Disabled',
+            'lost_mode_enforced'      => false,
+            'lost_mode_message'       => '',
+            'lost_mode_phone'         => '',
+            'lost_location_latitude'  => '',
+            'lost_location_longitude' => '',
+            'lost_location_altitude'  => '0',
+            'lost_location_speed'     => 0,
+        ]);
+
+        $this->assertSame(PluginJamfSync::STATUS_OK, $result['status']);
+        $this->assertSame(['activation_lock_enabled' => false], $result['common']);
+        $this->assertSame([
+            'lost_mode_enabled'       => 'Disabled',
+            'lost_mode_enforced'      => false,
+            'lost_mode_message'       => '',
+            'lost_mode_phone'         => '',
+            'lost_location_latitude'  => '',
+            'lost_location_longitude' => '',
+            'lost_location_altitude'  => '0',
+            'lost_location_speed'     => 0,
+        ], $result['jamf_item']);
+    }
 }

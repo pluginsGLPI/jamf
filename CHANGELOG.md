@@ -1,5 +1,11 @@
 # Jamf Plugin for GLPI Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- PHP Warnings in logs
+
 ## [3.3.1] - 2026-12-04
 
 ### Added
