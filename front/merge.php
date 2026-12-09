@@ -31,6 +31,7 @@
 
 use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\DBAL\QueryExpression;
+use Glpi\DBAL\QuerySubQuery;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\NotFoundHttpException;
 
@@ -65,8 +66,11 @@ foreach ($pending as &$data) {
 
     $conditions[$itemtype] ??= [
         new QueryExpression(
-            $DB->quoteName($itemtype::getTable() . '.id') . ' NOT IN (SELECT `items_id` FROM `glpi_plugin_jamf_devices` WHERE `itemtype` = '
-            . $DB->quoteValue($itemtype) . ')',
+            $DB->quoteName($itemtype::getTable() . '.id') . ' NOT IN ' . (new QuerySubQuery([
+                'SELECT' => 'items_id',
+                'FROM'   => 'glpi_plugin_jamf_devices',
+                'WHERE'  => ['itemtype' => $itemtype],
+            ]))->getQuery(),
         ),
     ];
 

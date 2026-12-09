@@ -140,8 +140,6 @@ class PluginJamfConnection
 
         // Set user agent
         curl_setopt($curl, CURLOPT_USERAGENT, self::getUserAgentString());
-        curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, self::CONNECT_TIMEOUT);
-        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT);
     }
 
     /**
@@ -164,8 +162,6 @@ class PluginJamfConnection
             curl_setopt($auth_curl, CURLOPT_POST, true);
             curl_setopt($auth_curl, CURLOPT_POSTFIELDS, []);
             curl_setopt($auth_curl, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($auth_curl, CURLOPT_CONNECTTIMEOUT, self::CONNECT_TIMEOUT);
-            curl_setopt($auth_curl, CURLOPT_TIMEOUT, self::TIMEOUT);
             // token will be in 'token' property of the json response
             $response = json_decode(curl_exec($auth_curl), true);
             curl_close($auth_curl);
