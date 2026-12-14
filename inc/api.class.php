@@ -456,8 +456,10 @@ class PluginJamfAPI
             'page'      => 0,
             'page-size' => 1000,
         ];
+        // A page of 1000 items can take long on a big tenant (cron sync): only the connect timeout applies
+        $page_options = [RequestOptions::TIMEOUT => 0];
         $client           = self::$connection->getClient();
-        $response         = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params));
+        $response         = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params), $page_options);
         $initial_response = json_decode($response->getBody()->getContents(), true);
         $total_results    = $initial_response['totalCount'];
         $all_results      = array_merge($all_results, $initial_response['results']);
@@ -467,7 +469,7 @@ class PluginJamfAPI
             $pages = ceil($total_results / 1000);
             for ($i = 1; $i < $pages; $i++) {
                 $query_params['page'] = $i;
-                $response             = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params));
+                $response             = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params), $page_options);
                 $response             = json_decode($response->getBody()->getContents(), true);
                 $all_results          = [...$all_results, ...$response['results']];
             }
@@ -549,8 +551,10 @@ class PluginJamfAPI
             'page'      => 0,
             'page-size' => 1000,
         ];
+        // A page of 1000 items can take long on a big tenant (cron sync): only the connect timeout applies
+        $page_options = [RequestOptions::TIMEOUT => 0];
         $client           = self::$connection->getClient();
-        $response         = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params));
+        $response         = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params), $page_options);
         $initial_response = json_decode($response->getBody()->getContents(), true);
         $total_results    = $initial_response['totalCount'];
         $all_results      = array_merge($all_results, $initial_response['results']);
@@ -560,7 +564,7 @@ class PluginJamfAPI
             $pages = ceil($total_results / 1000);
             for ($i = 1; $i < $pages; $i++) {
                 $query_params['page'] = $i;
-                $response             = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params));
+                $response             = $client->get(self::$connection->getAPIUrl($endpoint_base, true) . '?' . http_build_query($query_params), $page_options);
                 $response             = json_decode($response->getBody()->getContents(), true);
                 $all_results          = [...$all_results, ...$response['results']];
             }
